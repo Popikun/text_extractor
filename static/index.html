@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Система извлечения информации из текстов</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>🔍 Извлечение информации из корпоративных текстов</h1>
+    <section class="card">
+        <h2>Загрузка документа</h2>
+
+        <h3>Вариант 1: Ввести текст вручную</h3>
+        <textarea id="docText" rows="8" placeholder="Введите корпоративный текст...
+Пример: Сервер srv-db01 недоступен с 14:05. Выполняется восстановление базы данных."></textarea>
+        <button onclick="uploadDocument()">Загрузить текст</button>
+
+        <hr style="margin: 20px 0;">
+
+        <h3>Вариант 2: Загрузить файл (DOCX/PDF)</h3>
+        <input type="file" id="fileInput" accept=".docx,.pdf">
+        <button onclick="uploadFile()">Загрузить файл</button>
+
+        <div id="uploadStatus"></div>
+    </section>
+
+    <!-- Список документов -->
+    <section class="card">
+        <h2>Документы</h2>
+        <button onclick="loadDocuments()">Обновить список</button>
+        <div id="docsList"></div>
+    </section>
+
+    <section class="card" id="resultSection" style="display:none;">
+        <h2>Результаты анализа документа #<span id="resDocId"></span></h2>
+        <button id="exportBtn" style="display:none; background:#27ae60;">📥 Скачать JSON</button>
+
+        <h3>📌 Сущности</h3>
+        <table id="entitiesTable">
+            <thead><tr><th>Тип</th><th>Значение</th><th>Позиция</th><th>Уверенность</th></tr></thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>⚡ События</h3>
+        <div id="eventsList"></div>
+    </section>
+
+    <section class="card" id="annotationSection" style="display:none;">
+        <h2>✏️ Ручная корректировка (аннотации)</h2>
+        <p style="color:#666;">Исправьте результаты для дообучения модели</p>
+
+        <h3>Добавить/исправить сущность</h3>
+        <input type="text" id="annEntityType" placeholder="Тип (PERSON, ORG, SERVER...)" style="width:200px;">
+        <input type="text" id="annEntityValue" placeholder="Значение" style="width:200px;">
+        <button onclick="addEntityAnnotation()">Добавить сущность</button>
+
+        <h3>Добавить/исправить событие</h3>
+        <select id="annEventType">
+            <option value="INCIDENT">INCIDENT</option>
+            <option value="UPDATE">UPDATE</option>
+            <option value="RECOVERY">RECOVERY</option>
+            <option value="MAINTENANCE">MAINTENANCE</option>
+        </select>
+        <input type="text" id="annEventObject" placeholder="Основной объект" style="width:200px;">
+        <button onclick="addEventAnnotation()">Добавить событие</button>
+
+        <br><br>
+        <button onclick="saveAnnotations()" style="background:#e67e22;">💾 Сохранить аннотации</button>
+        <div id="annotationStatus"></div>
+    </section>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

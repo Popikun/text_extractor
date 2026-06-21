@@ -1,0 +1,17 @@
+body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:#f4f6f9; margin:0; padding:20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+h1 { color: #2c3e50; }
+.card { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; resize: vertical; }
+button { background: #3498db; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+button:hover { background: #2980b9; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { padding: 8px; border: 1px solid #ddd; text-align: left; }
+th { background: #ecf0f1; }
+.doc-item { padding: 10px; border: 1px solid #ddd; border-radius: 4px; margin: 5px 0; cursor: pointer; }
+.doc-item:hover { background: #f8f9fa; }
+.doc-item.processed { border-left: 4px solid #27ae60; }
+.doc-item.pending { border-left: 4px solid #f39c12; }
+.event-card { background: #eaf4fc; padding: 10px; border-left: 4px solid #3498db; margin: 8px 0; border-radius: 4px; }
+.status-ok { color: #27ae60; }
+.status-err { color: #e74c3c; }

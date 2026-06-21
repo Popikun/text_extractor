@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# Базы данных
+*.db
+*.sqlite3
+
+# Переменные окружения (ПАРОЛИ!)
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.suo
+*.user
+*.iml
+
+# Кэш моделей HuggingFace
+cache/
+*.bin
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker volumes
+postgres_data/
+
+# Временные файлы
+*.tmp
+*.log
